@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Dineo Machete",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -76.5,
+      "left": 397.8,
+      "attrs": { "temperature": "50.1", "humidity": "52" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -54.46,
+      "left": -623.77,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 73.2,
+      "left": -524.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 206.4,
+      "left": -557.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:15", "dht1:SDA", "green", [ "v0", "h91.24" ] ],
+    [ "esp:GND.2", "dht1:GND", "black", [ "v134.4", "h62.44" ] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-19.2", "h201.6" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-96", "h38.55", "v-9.6" ] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h216.19", "v-19.2", "h0" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-105.6", "h77.1", "v153.6", "h240", "v-182.4", "h0" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-48", "h105.67", "v134.4", "h259.2", "v-9.6" ] ],
+    [ "esp:18", "r1:2", "green", [ "h105.6", "v-9.6", "h-566.4", "v201.6" ] ],
+    [ "led1:A", "r1:1", "green", [ "v67.2", "h-28.8" ] ],
+    [ "led1:C", "esp:GND.1", "green", [ "v38.4", "h346" ] ]
+  ],
+  "dependencies": {}
+}
